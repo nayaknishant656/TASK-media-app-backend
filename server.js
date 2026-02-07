@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./connect_db/db');
 const productRoutes = require('./routing/productRoutes');
+const authRoutes = require('./routing/authRoutes');
 
 const app = express();
 
@@ -11,6 +12,7 @@ app.use(express.json());
 
 // Routes
 app.use('/api', productRoutes);
+app.use('/api/auth', authRoutes);
 
 // Connect to Database first
 const startServer = async () => {
