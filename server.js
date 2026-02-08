@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./connect_db/db');
@@ -14,20 +15,21 @@ app.use(express.json());
 app.use('/api', productRoutes);
 app.use('/api/auth', authRoutes);
 
-// Connect to Database first
-const startServer = async () => {
-    try {
-        await connectDB();
+// Database connection
+connectDB();
 
-        const PORT = process.env.PORT || 5002;
+// Root route for testing
+app.get('/', (req, res) => {
+    res.send('API is running...');
+});
 
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
-        });
-    } catch (error) {
-        console.error('Failed to connect to the database. Server not started.');
-        process.exit(1);
-    }
-};
+const PORT = process.env.PORT || 5002;
 
-startServer();
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
+
+module.exports = app;
+
