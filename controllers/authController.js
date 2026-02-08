@@ -1,8 +1,12 @@
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const authMiddleware = require('../auth/authMiddleware');
+
+exports.authlogin = authMiddleware;
 
 exports.register = async (req, res) => {
+
     const { username, email, password } = req.body;
     try {
         let user = await User.findOne({ email });

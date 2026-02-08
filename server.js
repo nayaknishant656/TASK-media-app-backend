@@ -4,6 +4,7 @@ const cors = require('cors');
 const connectDB = require('./connect_db/db');
 const productRoutes = require('./routing/productRoutes');
 const authRoutes = require('./routing/authRoutes');
+const authMiddleware = require('./auth/authMiddleware');
 
 const app = express();
 
@@ -12,8 +13,9 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use('/api', productRoutes);
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', authRoutes); // Auth routes stay public (login/register)
+app.use('/api', authMiddleware, productRoutes); // Protect all product routes
+
 
 // Database connection
 connectDB();
