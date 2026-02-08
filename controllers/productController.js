@@ -21,6 +21,7 @@ const createProduct = async (req, res) => {
     }
 };
 
+
 // @desc    Fetch all products
 // @route   GET /api/products
 // @access  Public
@@ -33,7 +34,9 @@ const fetchDataFromDatabase = async (req, res) => {
     }
 };
 
+
 module.exports = {
     createProduct,
     fetchDataFromDatabase,
 };
+
