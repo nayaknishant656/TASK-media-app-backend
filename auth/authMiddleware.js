@@ -7,6 +7,11 @@ const jwt = require('jsonwebtoken');
  * If unauthorized, it returns a 401 status code.
  */
 module.exports = function (req, res, next) {
+    // Skip token verification for OPTIONS requests (CORS preflight)
+    if (req.method === 'OPTIONS') {
+        return next();
+    }
+
     // Get token from header
     const token = req.header('x-auth-token');
 

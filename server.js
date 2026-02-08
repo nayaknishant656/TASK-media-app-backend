@@ -9,7 +9,19 @@ const authMiddleware = require('./auth/authMiddleware');
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: true, // Reflects the request origin, better than '*' for some cases
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+    allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'x-auth-token',
+        'X-Requested-With',
+        'Accept',
+        'Origin'
+    ]
+}));
 app.use(express.json());
 
 // Routes
